@@ -5,7 +5,7 @@
 
 ## Status
 - **Unmaintained since 2026-12-17.** No sprints are planned. The repo stays open source (MIT) and is open for takeover; see the notice in README.md.
-- master is ahead of npm: the December 2026 cleanup (dependency updates, dead-code removal, README fixes) is not published. npm latest is still 1.18.0.
+- The December 2026 cleanup shipped as 1.18.1, the final release.
 - CI: `.github/workflows/test.yml` runs typecheck, tests, benchmarks and both regression suites on every push. It needs no secrets.
 
 ## Completed Sprints
@@ -25,12 +25,13 @@
 ## Release Plan
 - **v1.17.1** ✅ shipped 2026-07-08 (npm latest, verified via clean-dir npx -v) — patch: 1.17.0 binary misreported its version (stale dist in tarball); publish pipeline now builds + verifies the artifact. Earlier releases: CHANGELOG.md.
 - **v1.18.0** ✅ shipped 2026-09-03 (npm latest, tag `v1.18.0`, [GitHub release](https://github.com/mboss37/claude-launchpad/releases/tag/v1.18.0)) — Cursor as a second local harness.
+- **v1.18.1** ✅ shipped 2026-12-18 (npm latest, tag `v1.18.1`, [GitHub release](https://github.com/mboss37/claude-launchpad/releases/tag/v1.18.1)) — final release: patched dependency minimums and the unmaintained notice.
 - **v2.0.0** not scheduled — reserved for a doctor plan/apply rewrite if ever committed to.
 - Rule: a release line says only "shipped" or "ready"; verify against `npm view claude-launchpad dist-tags` before trusting this section. Publishing ends with flipping this line — a publish without that edit is unfinished.
 
 ## Session Log
 ### 2026-12-17
-- Final cleanup, project marked unmaintained. Added the test workflow, removed the credential-bound canaries (issue #8 closed as a false alarm), updated dependencies to zero known advisories, deleted shipped sprint plans and dead code, corrected the README. 774 tests, 59 bench, 21/21 + 25/25 regression. Nothing published.
+- Final cleanup, project marked unmaintained. Added the test workflow, removed the credential-bound canaries (issue #8 closed as a false alarm), updated dependencies to zero known advisories, deleted shipped sprint plans and dead code, corrected the README. 774 tests, 59 bench, 21/21 + 25/25 regression. Shipped as 1.18.1, the final release.
 
 ### 2026-09-03
 - Shipped v1.18.0: Cursor as a first-class local harness. `npm view` latest is 1.18.0, tag `v1.18.0` is `66a8f15`, GitHub release is live. WP-057 closed.
