@@ -119,6 +119,7 @@ Two small interaction bugs in `init` when both harnesses are selected: a decline
 
 ## Changelog
 
+- **2026-12-17:** Project marked unmaintained and open for takeover. No sprint planned; WP-051, WP-053, WP-054 and WP-056 stay here as starting points for a new maintainer.
 - **2026-09-03:** Sprint / M5 closed. WP-057 done. v1.18.0 shipped (npm latest, tag, GitHub release). Cursor is a first-class local harness.
 - **2026-09-01:** WP-059 minted and pulled into Sprint 43. Cursor M3: eval through Cursor Agent.
 - **2026-09-01:** Sprint 42 closed. WP-058, WP-055 done (Cursor `--fix` + live canary + doctor/generator parity). No version bump.
