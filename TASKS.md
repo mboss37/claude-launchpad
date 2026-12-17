@@ -3,6 +3,11 @@
 > Claude: Read this at session start. Keep this file SHORT — only current state matters.
 > Rules: (1) Only show current + next sprint tasks. (2) Completed sprints get one summary line. (3) Session log: max 3 lines per session, keep only last 3 sessions. (4) Target: under 80 lines total.
 
+## Status
+- **Unmaintained since 2026-12-17.** No sprints are planned. The repo stays open source (MIT) and is open for takeover; see the notice in README.md.
+- master is ahead of npm: the December 2026 cleanup (dependency updates, dead-code removal, README fixes) is not published. npm latest is still 1.18.0.
+- CI: `.github/workflows/test.yml` runs typecheck, tests, benchmarks and both regression suites on every push. It needs no secrets.
+
 ## Completed Sprints
 - **Sprints 0-35** (2025-11 → 2026-07): bash scaffolder → TS CLI → doctor/eval/memory → npm launch → security hardening → workflow discipline → enforcement layer → verification discipline. One line per sprint lives in git history (this file before 2026-07-08) and CHANGELOG.md.
 - **Sprint 36**: Publish Gate (v1.13.0) — WP-036: regression suite silently tested a stale v1.10.1 PATH binary for two months (13/21 red locally, green in containers); now hard-pins repo dist + builds first, 21/21 local. WP-043: memory CLI honesty — non-TTY guard (exit 1), all sync failures throw, stats/doctor registered (doctor was built but unreachable), context --json emits real hookSpecificOutput envelope, npx-form hooks + doctor migration for shipped bare-form hooks, dead extract/search deleted. Review: 5 Important all fixed in-sprint (incl. no-op --fix flag, pull --all exit 0, own settings.json duplicate matcher). 578 tests (+10), 57 bench, self-score 100%.
@@ -24,11 +29,11 @@
 - Rule: a release line says only "shipped" or "ready"; verify against `npm view claude-launchpad dist-tags` before trusting this section. Publishing ends with flipping this line — a publish without that edit is unfinished.
 
 ## Session Log
+### 2026-12-17
+- Final cleanup, project marked unmaintained. Added the test workflow, removed the credential-bound canaries (issue #8 closed as a false alarm), updated dependencies to zero known advisories, deleted shipped sprint plans and dead code, corrected the README. 774 tests, 59 bench, 21/21 + 25/25 regression. Nothing published.
+
 ### 2026-09-03
 - Shipped v1.18.0: Cursor as a first-class local harness. `npm view` latest is 1.18.0, tag `v1.18.0` is `66a8f15`, GitHub release is live. WP-057 closed.
 
 ### 2026-09-01
 - Closed Sprint 42 on `feat/cursor-harness-support`: Cursor `--fix` + live canary (Agent `2026.08.25-3e8eec8`) + WP-055 parity. Review 4 Important fixed in-sprint. GitHub canary still blocked on `CURSOR_API_KEY`. Next: M3 eval. Do not publish.
-
-### 2026-07-08 (session 49, day 2)
-- Shipped THREE releases: v1.14.0 (honest memory core + security patch), v1.15.0 (truthful guards), v1.16.0 (dashboard find-then-act). Fixed the canary (never had a working credential — first green run ever), proved benchmarks alive by mutation (2 of 4 files were decorative), first dashboard interaction tests. Purged backlog to 6 community-value items; compressed this file. Next: decompose WP-051 (auto-capture first) when strategic energy exists.
