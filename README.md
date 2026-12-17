@@ -1,5 +1,7 @@
 # Claude Launchpad
 
+> **Status: no longer maintained.** This project is not actively developed and issues may go unanswered. It stays open source under the MIT license, and the test suite was green as of December 2026. Anyone is welcome to fork it and take it over. If you want to maintain this repo or the npm package, open an issue.
+
 [![npm version](https://img.shields.io/npm/v/claude-launchpad?style=flat-square)](https://www.npmjs.com/package/claude-launchpad)
 [![npm downloads](https://img.shields.io/npm/dm/claude-launchpad?style=flat-square)](https://www.npmjs.com/package/claude-launchpad)
 [![GitHub stars](https://img.shields.io/github/stars/mboss37/claude-launchpad?style=flat-square)](https://github.com/mboss37/claude-launchpad)
