@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.18.1] — 2026-12-17
+
+### Changed
+- **The project is no longer maintained.** This is the final release. The code stays open source under the MIT license and anyone is welcome to fork it or take it over; see the notice in the README.
+
+### Fixed
+- **Dependencies updated to patched versions.** `pnpm audit` reported advisories in transitive dependencies of the MCP SDK and the Cursor SDK, including 4 critical. Minimum versions are raised so a fresh install resolves to zero known advisories.
+- **README corrections.** PostCompact is described correctly (the event exists, but its output never reaches the model), the hooks table matches what `init` generates, and `AGENTS.md` is described as a shared format that Codex and other agents also read.
+
+
 ## [1.18.0] — 2026-09-03
 
 ### Added

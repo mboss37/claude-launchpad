@@ -1,6 +1,6 @@
 {
   "name": "claude-launchpad",
-  "version": "1.18.0",
+  "version": "1.18.1",
   "description": "Score your Claude Code or Cursor Agent config, fix the gaps with hooks and permissions, prove the agent follows your rules with eval. Includes persistent memory with free cross-machine sync (GitHub Gist), ranked context injection, and benchmarks that measure whether memory actually helps.",
   "type": "module",
   "bin": {
