@@ -160,8 +160,6 @@ export function seedRelations(relationRepo: RelationRepo, idMap: IdMap): number 
   return created;
 }
 
-export const SEED_COUNT = ALL_CLUSTERS.length;
-
 // ── Bulk Seeder (for scale tests) ────────────────────────────
 
 export function seedBulk(memoryRepo: MemoryRepo, count: number): void {

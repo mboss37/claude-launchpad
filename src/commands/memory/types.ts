@@ -76,16 +76,6 @@ export interface FtsMatch {
   readonly rank: number;
 }
 
-export interface ScoredCandidate {
-  readonly memoryId: string;
-  readonly textScore: number;
-  readonly importanceScore: number;
-  readonly recencyScore: number;
-  readonly accessScore: number;
-  readonly contextScore: number;
-  readonly composite: number;
-}
-
 // ── Decay Parameters ──────────────────────────────────────────
 
 export interface DecayParams {
@@ -126,19 +116,6 @@ export const SearchInputSchema = z.object({
   project: z.string().max(200).optional(),
 });
 export type SearchInput = z.infer<typeof SearchInputSchema>;
-
-export const ForgetInputSchema = z.object({
-  id: z.string(),
-  hard_delete: z.boolean().default(false),
-});
-export type ForgetInput = z.infer<typeof ForgetInputSchema>;
-
-export const RelateInputSchema = z.object({
-  source_id: z.string(),
-  target_id: z.string(),
-  relation_type: z.enum(RELATION_TYPES),
-});
-export type RelateInput = z.infer<typeof RelateInputSchema>;
 
 // ── Sync Types ───────────────────────────────────────────────
 

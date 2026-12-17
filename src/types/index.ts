@@ -39,12 +39,6 @@ export interface AnalyzerResult {
   readonly score: number; // 0-100
 }
 
-export interface DoctorReport {
-  readonly analyzers: ReadonlyArray<AnalyzerResult>;
-  readonly overallScore: number;
-  readonly timestamp: string;
-}
-
 // ─── Eval Types ───
 
 export interface EvalCheck {
@@ -107,14 +101,6 @@ export interface EvalRunResult {
     readonly requestedModel?: string;
     readonly configSources: ReadonlyArray<string>;
   };
-}
-
-export interface EvalReport {
-  readonly results: ReadonlyArray<EvalRunResult>;
-  readonly overallScore: number;
-  readonly overallMax: number;
-  readonly passed: boolean;
-  readonly timestamp: string;
 }
 
 // ─── Config Parsing Types ───

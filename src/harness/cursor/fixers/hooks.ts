@@ -108,10 +108,6 @@ async function shouldWriteScript(
   return existing !== generated;
 }
 
-export function expectedHookVersion(): number {
-  return CURSOR_HOOK_VERSION;
-}
-
 function isMergeableHooksDocument(doc: Record<string, unknown>): boolean {
   const hooks = doc.hooks;
   if (hooks === undefined) return true;

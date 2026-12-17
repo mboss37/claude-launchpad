@@ -28,10 +28,6 @@ export function getGitContext(): GitContext {
   return cached;
 }
 
-export function clearGitContextCache(): void {
-  cached = null;
-}
-
 export function computeContextScore(
   storedContext: string | null,
   currentContext: GitContext,

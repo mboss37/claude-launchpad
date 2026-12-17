@@ -50,9 +50,6 @@ importers:
       '@types/react':
         specifier: ^19.3.3
         version: 19.3.3
-      '@types/shell-quote':
-        specifier: ^1.7.5
-        version: 1.7.5
       better-sqlite3:
         specifier: ^11.10.0
         version: 11.10.0
@@ -803,9 +800,6 @@ packages:
 
   '@types/react@19.3.3':
     resolution: {integrity: sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog==}
-
-  '@types/shell-quote@1.7.5':
-    resolution: {integrity: sha512-+UE8GAGRPbJVQDdxi16dgadcBfQ+KG2vgZhV1+3A1XmHbmwcdwhCUwIdy+d3pAGrbvgRoVSjeI9vOWyq376Yzw==}
 
   '@vitest/expect@4.1.12':
     resolution: {integrity: sha512-vFlTt+YEu9WBpNjdGayNmlMVzrWPi1+sv853/7t2FU7hpO5gAFBKHzQmkCq5Xjpr+evegF2994LQT3hF3mRlqQ==}
@@ -2555,8 +2549,6 @@ snapshots:
   '@types/react@19.3.3':
     dependencies:
       csstype: 3.2.4
-
-  '@types/shell-quote@1.7.5': {}
 
   '@vitest/expect@4.1.12':
     dependencies:

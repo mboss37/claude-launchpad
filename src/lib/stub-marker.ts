@@ -10,7 +10,3 @@ export const LP_STUB_CLOSE = "<!-- /LP-STUB -->";
 export function wrapStub(content: string): string {
   return `${LP_STUB_OPEN}\n${content}\n${LP_STUB_CLOSE}`;
 }
-
-export function hasStubMarker(text: string): boolean {
-  return text.includes(LP_STUB_OPEN);
-}
