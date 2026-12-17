@@ -16,6 +16,8 @@ Launchpad scores your coding-agent config, fixes gaps with hooks and permissions
 
 Cursor can also consume Claude Code files (`CLAUDE.md`, `.claude/skills/`, `.claude/agents/`, supported hooks) when [third-party configuration](https://cursor.com/docs/reference/third-party-hooks) is enabled. That is a migration bridge, not the native target. Launchpad generates native Cursor files (`AGENTS.md`, `.cursor/`). Last verified live against Cursor Agent `2026.08.25-3e8eec8`.
 
+`AGENTS.md` is a shared format: OpenAI Codex and other agents read it too, so the generated instruction file works there as well. The hooks, rules, MCP config and eval behind `--harness cursor` are Cursor-specific and were only verified on Cursor.
+
 For developers using Claude Code or Cursor Agent who want consistent results: solo devs, vibe coders, AI-first teams.
 
 ## Install and See Your Score
@@ -102,7 +104,7 @@ Runs analyzers against the selected harness. Claude: `.claude/` and CLAUDE.md. C
 | **Instruction Budget** | Too many instructions. Claude starts ignoring rules past ~200. |
 | **CLAUDE.md Quality** | Missing sections, vague instructions, hardcoded secrets, duplicate `## Memory` headings |
 | **Settings** | No hooks configured, dangerous tool access without safety nets |
-| **Hooks** | Missing auto-format, no .env protection, dead PostCompact hooks (the event doesn't exist — `--fix` migrates to a SessionStart `compact` matcher), missing workflow-check hook, missing jq, no auto-sync on session end |
+| **Hooks** | Missing auto-format, no .env protection, inert PostCompact hooks (the event exists, but its output never reaches the model, so `--fix` moves the TASKS.md re-injection to a SessionStart `compact` matcher), missing workflow-check hook, missing jq, no auto-sync on session end |
 | **Rules** | Dead rule files, stale references, empty configs, missing `.claude/rules/workflow.md` |
 | **Permissions** | Credential exposure (~/.ssh, ~/.aws), blanket Bash approval, bypass-mode unprotected |
 | **MCP Servers** | Invalid transport configs, missing commands/URLs |
@@ -224,8 +226,7 @@ Instruction-file rules are ~80% reliable. Hooks are 100% enforced by the harness
 | **.env protection** | Before any Read/Write/Edit | Blocks Claude from reading `.env` files that contain secrets |
 | **Force-push protection** | Before any Bash command | Blocks `git push --force` to prevent destroying remote history |
 | **Auto-format** | After any Write/Edit | Runs your language's formatter (prettier, ruff, gofmt, rustfmt, etc.) |
-| **SessionStart** | Session opens | Injects TASKS.md so Claude knows where you left off |
-| **PostCompact** | After context compression | Re-injects TASKS.md so Claude doesn't lose sprint state mid-session |
+| **SessionStart** | Session opens, resumes, compacts or clears | Injects TASKS.md so Claude knows where you left off and doesn't lose sprint state after context compression |
 | **workflow-check** | After BACKLOG.md/TASKS.md Edit/Write | Injects context warnings: WP entry in both files, TASKS.md > 80 lines, Current Sprint > 15 items, Session Log > 3 entries, dependency-blind pulls |
 | **sprint-size / sprint-open** | Session start / `git commit` | Warns on microsprints (<3 WPs), oversized sprints (>7 WPs), new sprint opened without BACKLOG cleanup |
 
@@ -293,7 +294,7 @@ New to the harnesses? Here's what the terms mean.
 | Term | What it is |
 |---|---|
 | **CLAUDE.md** | Claude Code's project instruction file. [Official docs](https://docs.anthropic.com/en/docs/claude-code/memory#claudemd) |
-| **AGENTS.md** | Cursor Agent's project instruction file. Same job as CLAUDE.md, different filename. |
+| **AGENTS.md** | The shared project instruction file read by Cursor Agent, OpenAI Codex and other agents. Same job as CLAUDE.md, different filename. |
 | **TASKS.md** | Sprint tracker and session log. Shared by both harnesses. |
 | **BACKLOG.md** | Where deferred features live. Priority tiers (P0/P1/P2) keep future ideas organized without cluttering TASKS.md. |
 | **Hooks** | Commands that run automatically when the agent does something. Instruction-file rules are ~80% reliable. Hooks are 100% enforced. |
